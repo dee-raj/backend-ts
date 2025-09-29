@@ -1,4 +1,3 @@
-
 # Backend Template with TypeScript, Express, and Mongoose
 
 A starter template for building backend applications using **Node.js**, **Express**, **Mongoose**, and **TypeScript**. This template helps you quickly set up a scalable API with MongoDB as the database.
@@ -58,7 +57,6 @@ Follow these steps to set up the project:
    ```
    PORT=5000
    MONGO_URI=mongodb://localhost:27017/your-database-name
-   JWT_SECRET=your-secret-key
    ```
 
 ## Project Structure
@@ -94,14 +92,12 @@ Create a `.env` file in the root directory and provide the following values:
 
 * `PORT`: Port on which the server will run.
 * `MONGO_URI`: MongoDB connection string.
-* `JWT_SECRET`: Secret key used to sign JWT tokens.
 
 Example `.env` file:
 
 ```
 PORT=5000
 MONGO_URI=mongodb://localhost:27017/your-database-name
-JWT_SECRET=your-secret-key
 ```
 
 ## Available Scripts
@@ -155,25 +151,29 @@ Example routes are provided in `src/routes/`, and the controllers are set up in 
 * **Request Body**:
 
 ```json
-  {
-    "username": "string",
-    "email": "string",
-    "password": "string"
-  }
+ {
+    "name":"Dhurbaraj",
+    "email":"draj@test.com",
+    "password":"Pass123"
+}
 ```
 
 * **Response**:
 
 ```json
   {
-    "success": true,
-    "message": "User created successfully",
-    "user": {
-      "id": "string",
-      "username": "string",
-      "email": "string"
-    }
-  }
+    "status": "success",
+    "data": [
+        {
+            "_id": "68d7e1a67286276ff81e7388",
+            "name": "Dhurbaraj",
+            "email": "draj@test.com",
+            "password": "Pass123",
+            "__v": 0
+        }
+    ],
+    "message": "Users retrieved successfully"
+}
 ```
 
 ## Contributing
